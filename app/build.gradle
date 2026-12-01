@@ -1,5 +1,12 @@
 apply plugin: 'com.android.application'
 
+// A chave do Google Maps é lida de local.properties (MAPS_API_KEY=...), que não vai para o Git.
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+
 android {
     compileSdkVersion 27
     buildToolsVersion '28.0.3'
@@ -11,6 +18,7 @@ android {
         versionName "1.0"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
+        manifestPlaceholders = [MAPS_API_KEY: localProps.getProperty("MAPS_API_KEY", "")]
     }
     buildTypes {
         release {
